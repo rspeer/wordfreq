@@ -202,9 +202,12 @@ def simple_tokenize(text: str, include_punctuation: bool = False) -> list[str]:
     """
     text = unicodedata.normalize("NFC", text)
     if include_punctuation:
-        return [token.casefold() for token in TOKEN_RE_WITH_PUNCTUATION.findall(text)]
+        tokens = TOKEN_RE_WITH_PUNCTUATION.findall(text)
+        strip_characters = "\u202f"
     else:
-        return [token.strip("'").casefold() for token in TOKEN_RE.findall(text)]
+        tokens = TOKEN_RE.findall(text)
+        strip_characters = "'\u202f"
+    return [token.strip(strip_characters).casefold() for token in tokens]
 
 
 def tokenize(

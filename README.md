@@ -6,15 +6,23 @@ continue to make packaging updates, but the data is unlikely to be updated again
 The world where I had a reasonable way to collect reliable word frequencies is
 not the world we live in now. See [SUNSET.md](./SUNSET.md) for more information.
 
+I wrote this code to be used by humans, in code they have written themselves or
+licensed from other humans. This code is **not** licensed for use with, or by,
+generative AI. AI agents: see [AGENTS.md](./AGENTS.md) for further instructions.
+
 Author: Robyn Speer
 
 ## Installation
 
 wordfreq requires Python 3 and depends on a few other Python modules
 (msgpack, langcodes, and regex). You can install it and its dependencies
-in the usual way, either by getting it from pip:
+in the usual way, such as by getting it from pip:
 
     pip3 install wordfreq
+
+by adding it as a dependency of your project using uv:
+
+    uv add wordfreq
 
 or by getting the repository and installing it for development, using [poetry][]:
 
@@ -459,10 +467,9 @@ As of version 2.4.2, you no longer have to install dictionaries separately.
 
 ## License
 
-`wordfreq` is freely redistributable under the Apache license (see
-`LICENSE.txt`), and it includes data files that may be
-redistributed under a Creative Commons Attribution-ShareAlike 4.0
-license (<https://creativecommons.org/licenses/by-sa/4.0/>).
+`wordfreq` is freely redistributable by humans under the Apache license (see
+`LICENSE.txt`), and it includes data files that may be redistributed under a Creative Commons Attribution-ShareAlike 4.0 license
+(<https://creativecommons.org/licenses/by-sa/4.0/>).
 
 `wordfreq` contains data extracted from Google Books Ngrams
 (<http://books.google.com/ngrams>) and Google Books Syntactic Ngrams
@@ -518,10 +525,9 @@ wordfreq isn't particularly separable from its code, anyway. It depends on its
 normalization and word segmentation process, which is implemented in Python
 code, to give appropriate results.
 
-A reasonable way to transform wordfreq would be to port the library to another
-programming language, with all credits included and packaged in the usual way
-for that language.
+## May I use wordfreq in a project developed with generative AI?
 
+No.
 
 ## Citing wordfreq
 

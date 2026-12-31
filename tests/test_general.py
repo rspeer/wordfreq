@@ -19,6 +19,19 @@ def test_freq_examples():
     assert word_frequency("infrequency", "en") > 0.0
 
 
+def test_narrow_no_break_space_before_punctuation():
+    text = "Tu viens souvent\u202f?"
+    assert tokenize(text, "fr") == ["tu", "viens", "souvent"]
+    assert tokenize(text, "fr", include_punctuation=True) == ["tu", "viens", "souvent", "?"]
+    assert word_frequency("souvent\u202f?", "fr") == word_frequency("souvent", "fr")
+
+
+def test_narrow_no_break_space_inside_number():
+    number = "1\u202f000"
+    assert tokenize(number, "fr") == [number]
+    assert tokenize(number, "fr", include_punctuation=True) == [number]
+
+
 def test_languages():
     # Make sure we get all the languages when looking for the default
     # 'best' wordlist
